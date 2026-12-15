@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net35</TargetFramework>
-    <AssemblyName>KK_KPlugLazyCards</AssemblyName>
-    <RootNamespace>KPlugLazyCards</RootNamespace>
+    <AssemblyName>KK_KPlugCardLazyLoad</AssemblyName>
+    <RootNamespace>KPlugCardLazyLoad</RootNamespace>
     <LangVersion>latest</LangVersion>
     <DebugType>none</DebugType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>

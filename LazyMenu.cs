@@ -7,7 +7,7 @@ using kPlug.DefAndParse;
 using kPlug.Tools;
 using UnityEngine;
 
-namespace KPlugLazyCards
+namespace KPlugCardLazyLoad
 {
     /// <summary>The cards of one tab, with the cells that are currently on screen.</summary>
     internal sealed class CardTab
@@ -77,7 +77,7 @@ namespace KPlugLazyCards
                 catch (Exception ex)
                 {
                     entry.ThumbnailFailed = true;
-                    KPlugLazyCardsPlugin.Log.LogWarning($"No thumbnail for {entry.Path}: {ex.Message}");
+                    KPlugCardLazyLoadPlugin.Log.LogWarning($"No thumbnail for {entry.Path}: {ex.Message}");
                 }
                 if (entry.Thumbnail != null) _withThumbnail.Add(entry);
             }

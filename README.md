@@ -1,4 +1,4 @@
-# KK_KPlugLazyCards
+# KK_KPlugCardLazyLoad
 
 A BepInEx plugin for **Koikatsu** that stops [kPlug](#requirements) from loading your whole card library every time an H scene starts.
 
@@ -50,7 +50,7 @@ Requires the .NET SDK. The game, with kPlug installed, must be present because t
 dotnet build -c Release -p:GameDir="C:\Path\To\Koikatsu"
 ```
 
-Copy `bin/Release/net35/KK_KPlugLazyCards.dll` to `BepInEx/plugins`.
+Copy `bin/Release/net35/KK_KPlugCardLazyLoad.dll` to `BepInEx/plugins`.
 
 ## Settings
 
@@ -62,7 +62,7 @@ Copy `bin/Release/net35/KK_KPlugLazyCards.dll` to `BepInEx/plugins`.
 To check that it works, look for this line in `output_log.txt`:
 
 ```
-[Info   :kPlug Lazy Cards] Invite menu: 2050 female and 56 male cards listed in 19 ms
+[Info   :kPlug Card Lazy Load] Invite menu: 2050 female and 56 male cards listed in 19 ms
 ```
 
 ## License
