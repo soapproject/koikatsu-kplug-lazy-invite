@@ -48,6 +48,8 @@ Mod data is skipped by turning off `ExtendedSave.LoadEventsEnabled` while a card
 - [ExtensibleSaveFormat](https://github.com/IllusionMods/BepisPlugins) (part of BepisPlugins)
 - kPlug by Katarsys. Developed against **3.6.0**; it patches kPlug internals, so other versions may not work.
 
+**Only tested in Free H.** Story mode is implemented but has not been played through yet.
+
 kPlugVR is not supported.
 
 ## Install
