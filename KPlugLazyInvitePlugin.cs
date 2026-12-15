@@ -1,3 +1,4 @@
+using System;
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
@@ -17,7 +18,7 @@ namespace KPlugLazyInvite
     public class KPlugLazyInvitePlugin : BaseUnityPlugin
     {
         public const string GUID = "soapproject.koikatsu.kpluglazyinvite";
-        public const string Version = "1.1.2";
+        public const string Version = "1.1.3";
 
         internal static ManualLogSource Log;
         internal static ConfigEntry<bool> Enabled;
@@ -31,8 +32,17 @@ namespace KPlugLazyInvite
             FrameBudget = Config.Bind("General", "Milliseconds per frame", 10,
                 new ConfigDescription("Time spent loading visible cards per frame while the invite menu is open. At least one card is loaded per frame.",
                     new AcceptableValueRange<int>(1, 100)));
-            new Harmony(GUID).PatchAll(typeof(Hooks));
-            Log.LogInfo("Ready");
+            var harmony = new Harmony(GUID);
+            try
+            {
+                harmony.PatchAll(typeof(Hooks));
+                Log.LogInfo("Ready");
+            }
+            catch (Exception ex)
+            {
+                harmony.UnpatchSelf();
+                Log.LogError($"This kPlug version is not supported, its invite menu is left unchanged: {ex}");
+            }
         }
     }
 }

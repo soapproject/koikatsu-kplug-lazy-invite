@@ -44,14 +44,13 @@ namespace KPlugLazyInvite
             try
             {
                 var card = new ChaFileControl();
-                if (!card.LoadCharaFile(Path, Sex))
+                if (!card.LoadCharaFile(Path, Sex, noLoadPng: !usesCardImage))
                 {
                     Unusable = true;
                     return false;
                 }
                 // Only one of the two images is ever shown; the full load brings both back.
                 if (usesCardImage) card.facePngData = null;
-                else card.pngData = null;
 
                 _personality = card.parameter.personality;
                 _voiceRate = card.parameter.voiceRate;

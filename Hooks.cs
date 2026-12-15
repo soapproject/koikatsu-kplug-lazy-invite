@@ -38,7 +38,11 @@ namespace KPlugLazyInvite
         {
             if (!_building) return;
             _building = false;
-            if (__exception != null) return;
+            if (__exception != null)
+            {
+                _menu = null;
+                return;
+            }
             ConnectMenu(_menu, Traverse.Create(__instance));
             KPlugLazyInvitePlugin.Log.LogInfo(
                 $"Invite menu: {_menu.Girls.Entries.Count} female and {_menu.Boys.Entries.Count} male cards listed in {_buildTimer.ElapsedMilliseconds} ms");
@@ -164,14 +168,14 @@ namespace KPlugLazyInvite
         [HarmonyPrefix, HarmonyPatch(typeof(kFileParser), nameof(kFileParser.FindCardData))]
         private static void FindCardPrefix(out bool __state)
         {
-            __state = ExtendedSave.LoadEventsEnabled;
-            if (KPlugLazyInvitePlugin.Enabled.Value) ExtendedSave.LoadEventsEnabled = false;
+            __state = KPlugLazyInvitePlugin.Enabled.Value && ExtendedSave.LoadEventsEnabled;
+            if (__state) ExtendedSave.LoadEventsEnabled = false;
         }
 
         [HarmonyFinalizer, HarmonyPatch(typeof(kFileParser), nameof(kFileParser.FindCardData))]
         private static void FindCardFinalizer(bool __state)
         {
-            ExtendedSave.LoadEventsEnabled = __state;
+            if (__state) ExtendedSave.LoadEventsEnabled = true;
         }
     }
 }

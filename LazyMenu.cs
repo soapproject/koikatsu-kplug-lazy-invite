@@ -30,7 +30,7 @@ namespace KPlugLazyInvite
     {
         private const int MaxThumbnails = 300;
         private const int CellGap = 4;
-        private const int RandomTries = 40;
+        private const int RandomTries = 100;
 
         public readonly InviteUI Owner;
         public readonly CardTab Girls = new CardTab();
@@ -130,7 +130,7 @@ namespace KPlugLazyInvite
             return names;
         }
 
-        private static bool IsAvailable(CardTab tab, CardEntry entry, HashSet<string> present, bool darkness)
+        private static bool IsAvailable(CardEntry entry, HashSet<string> present, bool darkness)
         {
             if (entry.Unusable) return false;
             if (entry.Card == null) return true; // unknown until loaded
@@ -164,10 +164,14 @@ namespace KPlugLazyInvite
 
         internal ChaFileControl PickRandom(CardTab tab, HashSet<string> present, bool darkness, Func<int, int> random)
         {
-            for (int i = 0; i < RandomTries && tab.Entries.Count > 0; i++)
+            int count = tab.Entries.Count;
+            if (count == 0) return null;
+            // Walk on from a random card, so no card is tried twice.
+            int start = random(count);
+            for (int i = 0; i < Math.Min(count, RandomTries); i++)
             {
-                CardEntry entry = tab.Entries[random(tab.Entries.Count)];
-                if (EnsureLight(tab, entry) && IsAvailable(tab, entry, present, darkness)) return entry.Card;
+                CardEntry entry = tab.Entries[(start + i) % count];
+                if (EnsureLight(tab, entry) && IsAvailable(entry, present, darkness)) return entry.Card;
             }
             return null;
         }
@@ -186,7 +190,7 @@ namespace KPlugLazyInvite
                 bool darkness = Core.hCtrl.InCustomDarkness;
                 tab.Shown.Clear();
                 foreach (CardEntry entry in tab.Entries)
-                    if ((filter == null || entry.Category == filter) && IsAvailable(tab, entry, present, darkness))
+                    if ((filter == null || entry.Category == filter) && IsAvailable(entry, present, darkness))
                         tab.Shown.Add(entry);
 
                 VisibleRange(tab.Shown.Count, columns, cellH, scrollY, Owner.h, out tab.First, out tab.Last);
