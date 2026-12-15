@@ -8,16 +8,9 @@ A BepInEx plugin for **Koikatsu** that stops [kPlug](#requirements) from loading
 
 ## Why
 
-When an H scene starts, kPlug builds its invite menu by fully loading every card in `UserData/chara/female`, even if you never open the menu. With a large library that takes a long time and a lot of memory.
+When an H scene starts, kPlug builds its invite menu by fully loading every card in `UserData/chara/female`, even if you never open the menu. The larger the library, the longer the wait and the more memory it takes.
 
-Almost all of it is wasted: in the library this was made for (2050 cards, 57 GB), **98% of the data was extended mod data** that the menu never shows.
-
-| On the same library | Time spent building the menu |
-|---|---|
-| Skipping mod data only (v1.0.0) | 29 s |
-| Loading on demand (v1.1.0) | 19 ms |
-
-Plain kPlug was not timed, but it does strictly more work than the first row.
+Most of that work is wasted. The menu only needs a picture and a name, but a modded card is usually mostly extended mod data, which matters only once the character is invited.
 
 ## What it does
 
@@ -34,6 +27,21 @@ Plain kPlug was not timed, but it does strictly more work than the first row.
 - A card's character name is only known after reading it, so characters already in the scene disappear from the list when you scroll to them.
 - Random invite still picks from the whole library.
 
+## How it works
+
+Everything is done with Harmony patches:
+
+| kPlug method | Change |
+|---|---|
+| `InviteUI.Start`, `kFileParser.GetCardList` | Collect file paths instead of loading cards |
+| `InviteUI.GirlCardTab`, `InviteUI.BoysTab` | Draw only the rows on screen |
+| `InviteUI.Update` | Load the cards on screen within a time budget per frame, only while the menu is open |
+| `Dealer.InviteCard` | For a random invite, pick a file first and then read it |
+| `ToolCreate.AddGirlFromCard`, `ToolCreate.AddBuddyFromCard` | Load the full card before the character is created |
+| `kFileParser.FindCardData` | Search by name without loading mod data |
+
+Mod data is skipped by turning off `ExtendedSave.LoadEventsEnabled` while a card is read, which is what ExtensibleSaveFormat itself does for the character maker's card list.
+
 ## Requirements
 
 - Koikatsu with BepInEx 5
@@ -42,7 +50,11 @@ Plain kPlug was not timed, but it does strictly more work than the first row.
 
 kPlugVR is not supported.
 
-## Build and install
+## Install
+
+Download `KK_KPlugLazyInvite.dll` from [Releases](https://github.com/soapproject/koikatsu-kplug-lazy-invite/releases) and put it in `BepInEx/plugins`.
+
+## Build
 
 Requires the .NET SDK. The game, with kPlug installed, must be present because the build references its DLLs.
 
@@ -62,7 +74,7 @@ Copy `bin/Release/net35/KK_KPlugLazyInvite.dll` to `BepInEx/plugins`.
 To check that it works, look for this line in `output_log.txt`:
 
 ```
-[Info   :kPlug Lazy Invite] Invite menu: 2050 female and 56 male cards listed in 19 ms
+[Info   :kPlug Lazy Invite] Invite menu: <N> female and <N> male cards listed in <N> ms
 ```
 
 ## License
