@@ -4,19 +4,19 @@ using BepInEx.Logging;
 using ExtensibleSaveFormat;
 using HarmonyLib;
 
-namespace KPlugCardLazyLoad
+namespace KPlugLazyInvite
 {
     /// <summary>
     /// kPlug's invite menu fully loads every card in the library when an H scene starts.
     /// List only the file names instead, read a card when its cell is on screen, and load
     /// its extended (mod) data when it is invited. Nothing is loaded while the menu is closed.
     /// </summary>
-    [BepInPlugin(GUID, "kPlug Card Lazy Load", Version)]
+    [BepInPlugin(GUID, "kPlug Lazy Invite", Version)]
     [BepInDependency("kPlug.Katarsys")]
     [BepInDependency(ExtendedSave.GUID)]
-    public class KPlugCardLazyLoadPlugin : BaseUnityPlugin
+    public class KPlugLazyInvitePlugin : BaseUnityPlugin
     {
-        public const string GUID = "soapproject.koikatsu.kplugcardlazyload";
+        public const string GUID = "soapproject.koikatsu.kpluglazyinvite";
         public const string Version = "1.1.2";
 
         internal static ManualLogSource Log;

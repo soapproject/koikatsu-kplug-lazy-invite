@@ -3,7 +3,7 @@ using ExtensibleSaveFormat;
 using kPlug.DefAndParse;
 using UnityEngine;
 
-namespace KPlugCardLazyLoad
+namespace KPlugLazyInvite
 {
     /// <summary>One card file in the menu. Only the path is known until it is first needed.</summary>
     internal sealed class CardEntry
@@ -63,7 +63,7 @@ namespace KPlugCardLazyLoad
             catch (Exception ex)
             {
                 Unusable = true;
-                KPlugCardLazyLoadPlugin.Log.LogWarning($"Skipping unreadable card {Path}: {ex.Message}");
+                KPlugLazyInvitePlugin.Log.LogWarning($"Skipping unreadable card {Path}: {ex.Message}");
                 return false;
             }
             finally
@@ -104,16 +104,16 @@ namespace KPlugCardLazyLoad
                 if (Card.LoadCharaFile(Path, Sex))
                 {
                     _fullyLoaded = true;
-                    KPlugCardLazyLoadPlugin.Log.LogInfo($"Loaded full card in {timer.ElapsedMilliseconds} ms: {Path}");
+                    KPlugLazyInvitePlugin.Log.LogInfo($"Loaded full card in {timer.ElapsedMilliseconds} ms: {Path}");
                 }
                 else
                 {
-                    KPlugCardLazyLoadPlugin.Log.LogWarning($"Could not load the full card, mod data will be missing: {Path}");
+                    KPlugLazyInvitePlugin.Log.LogWarning($"Could not load the full card, mod data will be missing: {Path}");
                 }
             }
             catch (Exception ex)
             {
-                KPlugCardLazyLoadPlugin.Log.LogError($"Full card load failed, mod data will be missing: {Path}\n{ex}");
+                KPlugLazyInvitePlugin.Log.LogError($"Full card load failed, mod data will be missing: {Path}\n{ex}");
             }
             finally
             {

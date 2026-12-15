@@ -12,7 +12,7 @@ using kPlug.DefAndParse;
 using kPlug.Tools;
 using UnityEngine;
 
-namespace KPlugCardLazyLoad
+namespace KPlugLazyInvite
 {
     internal static class Hooks
     {
@@ -27,7 +27,7 @@ namespace KPlugCardLazyLoad
         {
             _menu?.Dispose();
             _menu = null;
-            if (!KPlugCardLazyLoadPlugin.Enabled.Value) return;
+            if (!KPlugLazyInvitePlugin.Enabled.Value) return;
             _buildTimer = Stopwatch.StartNew();
             _menu = new LazyMenu(__instance, Core.tourInFreeH);
             _building = true;
@@ -40,7 +40,7 @@ namespace KPlugCardLazyLoad
             _building = false;
             if (__exception != null) return;
             ConnectMenu(_menu, Traverse.Create(__instance));
-            KPlugCardLazyLoadPlugin.Log.LogInfo(
+            KPlugLazyInvitePlugin.Log.LogInfo(
                 $"Invite menu: {_menu.Girls.Entries.Count} female and {_menu.Boys.Entries.Count} male cards listed in {_buildTimer.ElapsedMilliseconds} ms");
         }
 
@@ -75,7 +75,7 @@ namespace KPlugCardLazyLoad
         private static ChaFileControl AddPlaceholder(List<ChaFileControl> list)
         {
             var placeholder = new ChaFileControl();
-            placeholder.parameter.lastname = "<KPlugCardLazyLoad>"; // never matches a present character
+            placeholder.parameter.lastname = "<KPlugLazyInvite>"; // never matches a present character
             placeholder.parameter.personality = ToolAnimation.DarknessPerso[0]; // always eligible for random invite
             list.Add(placeholder);
             return placeholder;
@@ -117,7 +117,7 @@ namespace KPlugCardLazyLoad
         [HarmonyPostfix, HarmonyPatch(typeof(InviteUI), "Update")]
         private static void MenuUpdate()
         {
-            _menu?.Update(Time.frameCount, KPlugCardLazyLoadPlugin.FrameBudget.Value);
+            _menu?.Update(Time.frameCount, KPlugLazyInvitePlugin.FrameBudget.Value);
         }
 
         [HarmonyPrefix, HarmonyPatch(typeof(InviteUI), "GirlCardTab")]
@@ -147,7 +147,7 @@ namespace KPlugCardLazyLoad
         {
             if (_menu == null || guest == null || guest != _menu.Girls.Placeholder) return true;
             guest = _menu.PickRandomGirl();
-            if (guest == null) KPlugCardLazyLoadPlugin.Log.LogWarning("Random invite found no suitable card");
+            if (guest == null) KPlugLazyInvitePlugin.Log.LogWarning("Random invite found no suitable card");
             return guest != null;
         }
 
@@ -165,7 +165,7 @@ namespace KPlugCardLazyLoad
         private static void FindCardPrefix(out bool __state)
         {
             __state = ExtendedSave.LoadEventsEnabled;
-            if (KPlugCardLazyLoadPlugin.Enabled.Value) ExtendedSave.LoadEventsEnabled = false;
+            if (KPlugLazyInvitePlugin.Enabled.Value) ExtendedSave.LoadEventsEnabled = false;
         }
 
         [HarmonyFinalizer, HarmonyPatch(typeof(kFileParser), nameof(kFileParser.FindCardData))]
