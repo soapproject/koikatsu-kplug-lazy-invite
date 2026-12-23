@@ -13,12 +13,14 @@ namespace KPlugLazyInvite
     /// its extended (mod) data when it is invited. Nothing is loaded while the menu is closed.
     /// </summary>
     [BepInPlugin(GUID, "kPlug Lazy Invite", Version)]
+    [BepInProcess("Koikatu")]
+    [BepInProcess("Koikatsu Party")]
     [BepInDependency("kPlug.Katarsys")]
     [BepInDependency(ExtendedSave.GUID)]
     public class KPlugLazyInvitePlugin : BaseUnityPlugin
     {
         public const string GUID = "soapproject.koikatsu.kpluglazyinvite";
-        public const string Version = "1.1.3";
+        public const string Version = "1.1.4";
 
         internal static ManualLogSource Log;
         internal static ConfigEntry<bool> Enabled;
